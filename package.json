@@ -1,0 +1,1 @@
+{ "name": "prayer-times-offline", "version": "1.0.0", "description": "Offline prayer times and qibla", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "prayer.js", "scripts": { "test": "node --test" } }

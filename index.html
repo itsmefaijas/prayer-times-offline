@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prayer Times and Qibla, offline</title>
+  <meta name="description" content="Prayer times for Muscat, Sohar, Dubai, Abu Dhabi, Riyadh, Doha and more, or your own location. Qibla direction and a printable month table. Calculated on your device.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Prayer Times</h1><span lang="ar" dir="rtl">مواقيت الصلاة</span></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="field"><span>City</span><select id="city"></select></label>
+        <label class="field"><span>Date</span><input id="date" type="date"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Calculation method</span><select id="method"></select></label>
+        <label class="field"><span>Asr</span><select id="asr"><option value="Standard">Standard (Shafi'i, Maliki, Hanbali)</option><option value="Hanafi">Hanafi</option></select></label>
+      </div>
+      <div class="checks" style="display:flex;gap:1rem;flex-wrap:wrap">
+        <label><input type="checkbox" id="ramadan" style="width:auto"> Ramadan (Umm al-Qura Isha +30 min)</label>
+        <label><input type="checkbox" id="h12" style="width:auto" checked> 12-hour clock</label>
+      </div>
+      <button type="button" id="gps">Use my location</button>
+      <p id="where" class="muted"></p>
+    </section>
+    <section class="card" aria-live="polite">
+      <h2 id="dayTitle">Today</h2>
+      <div class="times" id="times"></div>
+      <p id="nextLine" class="muted"></p>
+    </section>
+    <section class="card">
+      <h2>Qibla</h2>
+      <div class="compass" aria-hidden="true"><span class="n">N</span><div class="needle" id="needle"></div></div>
+      <p id="qibla" style="text-align:center"></p>
+      <p class="muted">The bearing is from true north. A phone compass shows magnetic north, which in the Gulf is within about 2° of true north.</p>
+    </section>
+    <section class="card">
+      <h2 id="monthTitle">This month</h2>
+      <div style="overflow-x:auto"><table class="month" id="month"><thead><tr><th>Day</th><th>Fajr</th><th>Sunrise</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody></tbody></table></div>
+      <div class="actions"><button type="button" id="print">Print month</button></div>
+      <p class="muted">Calculated times can differ by a few minutes from your local mosque or ministry timetable. Follow your local authority.</p>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/prayer-times-offline">Source on GitHub</a> · MIT</footer>
+  <script src="prayer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
