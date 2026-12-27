@@ -104,3 +104,8 @@ footer a{color:var(--blue);font-weight:600}
 .needle::after{content:'🕋';position:absolute;top:-1.6rem;left:50%;transform:translateX(-50%)}
 .month{font-size:.9rem}.month td,.month th{padding:.3rem .4rem;text-align:center}
 .month tr.today{background:rgba(30,159,230,.12)}
+
+/* v3 features */
+.offsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.5rem;margin:.5rem 0}
+.offsets input{width:100%}
+#compare tr.today td{font-weight:700}

@@ -8,7 +8,13 @@ Prayer times and Qibla direction for Gulf cities or your own location, **calcula
 - Methods: Umm al-Qura, Dubai, Muslim World League, Egyptian, Karachi, ISNA, Qatar, Kuwait
 - Standard or Hanafi Asr, Ramadan Isha for Umm al-Qura, 12/24-hour clock
 - Next-prayer countdown, Qibla bearing with a compass card and distance to the Kaaba
-- Printable month table
+- Printable month table, CSV download, and an .ics file that adds the month's five prayers to your phone calendar
+- Hijri (Umm al-Qura) date in English and Arabic
+- Imsak, Islamic midnight and the start of the last third of the night
+- Adjust each prayer by a few minutes to match your mosque, saved per place
+- Compare all eight methods for the day
+- Enter any place by latitude, longitude and UTC offset
+- Optional sound and notification at each prayer time while the page is open
 
 ## How it works
 

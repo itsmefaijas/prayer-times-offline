@@ -105,5 +105,30 @@
     return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  return { METHODS: METHODS, compute: compute, format: format, qibla: qibla, distanceKm: distanceKm, sunPosition: sunPosition, julian: julian };
+
+  var KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  /** Add your mosque's minute adjustments: offsets = {fajr: 2, isha: -3, …}. */
+  function adjust(times, offsets) { var o = {}; Object.keys(times).forEach(function (k) { o[k] = times[k] + ((offsets && +offsets[k]) || 0) / 60; }); return o; }
+  /** Imsak (10 min before Fajr), Islamic midnight and the start of the last third of the night (Maghrib → next Fajr). */
+  function night(today, tomorrow, imsakMin) {
+    var len = tomorrow.fajr + 24 - today.maghrib;
+    return { imsak: today.fajr - (imsakMin == null ? 10 : imsakMin) / 60, midnight: today.maghrib + len / 2, lastThird: today.maghrib + len * 2 / 3 };
+  }
+  /** Hijri (Umm al-Qura) date text, if the browser can do it. */
+  function hijri(y, m, d, lang) {
+    try { return new Intl.DateTimeFormat((lang === 'ar' ? 'ar-SA' : 'en') + '-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(y, m - 1, d, 12))); } catch (e) { return ''; }
+  }
+  /** Month table rows as CSV. rows = [{day, times}] */
+  function csv(rows, twelve) { return 'Day,Fajr,Sunrise,Dhuhr,Asr,Maghrib,Isha\r\n' + rows.map(function (r) { return [r.day].concat(KEYS.map(function (k) { return format(r.times[k], twelve); })).join(','); }).join('\r\n') + '\r\n'; }
+  /** Calendar file with one event per prayer (not sunrise). tz in hours. minutes = event length. */
+  function ics(rows, y, m, tz, place, minutes) {
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//itsmefaijas//prayer-times-offline//EN', 'CALSCALE:GREGORIAN'], len = minutes || 15, names = { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
+    function stamp(dayNum, h) { var t = Date.UTC(y, m - 1, dayNum, 0, 0) + Math.round((h - tz) * 60) * 60000, d = new Date(t), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + '00Z'; }
+    rows.forEach(function (r) { Object.keys(names).forEach(function (k) { if (isNaN(r.times[k])) return; L.push('BEGIN:VEVENT', 'UID:' + y + m + r.day + k + '@prayer-times-offline', 'DTSTAMP:' + stamp(r.day, r.times[k]), 'DTSTART:' + stamp(r.day, r.times[k]), 'DTEND:' + stamp(r.day, r.times[k] + len / 60), 'SUMMARY:' + names[k] + (place ? ' · ' + String(place).replace(/[,;\\]/g, ' ') : ''), 'TRANSP:TRANSPARENT', 'END:VEVENT'); }); });
+    L.push('END:VCALENDAR'); return L.join('\r\n') + '\r\n';
+  }
+  /** Which prayer is next, given the current local time in decimal hours. */
+  function next(times, nowH) { for (var i = 0; i < KEYS.length; i++) { var k = KEYS[i]; if (k !== 'sunrise' && times[k] > nowH) return { key: k, inMinutes: Math.round((times[k] - nowH) * 60) }; } return null; }
+
+  return { adjust: adjust, night: night, hijri: hijri, csv: csv, ics: ics, next: next, METHODS: METHODS, compute: compute, format: format, qibla: qibla, distanceKm: distanceKm, sunPosition: sunPosition, julian: julian };
 });

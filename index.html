@@ -33,12 +33,28 @@
         <label><input type="checkbox" id="h12" style="width:auto" checked> 12-hour clock</label>
       </div>
       <button type="button" id="gps">Use my location</button>
+      <details><summary>Enter a place by coordinates</summary>
+        <div class="row"><label class="field"><span>Latitude</span><input id="cLat" inputmode="decimal" placeholder="24.3643"></label><label class="field"><span>Longitude</span><input id="cLng" inputmode="decimal" placeholder="56.7465"></label><label class="field"><span>UTC offset (hours)</span><input id="cTz" inputmode="decimal" placeholder="4"></label></div>
+        <button type="button" id="cGo">Use these</button>
+      </details>
       <p id="where" class="muted"></p>
     </section>
     <section class="card" aria-live="polite">
       <h2 id="dayTitle">Today</h2>
+      <p id="hijri" class="muted"></p>
       <div class="times" id="times"></div>
       <p id="nextLine" class="muted"></p>
+      <p id="nightLine" class="muted"></p>
+      <label><input type="checkbox" id="alert" style="width:auto"> Sound a reminder at each prayer time while this page is open</label>
+      <details><summary>Match your mosque (adjust minutes)</summary>
+        <div class="offsets" id="offsets"></div>
+        <p class="muted">Saved on this device for this place. Use it when your local timetable is a few minutes different.</p>
+      </details>
+    </section>
+    <section class="card">
+      <h2>Compare methods for this day</h2>
+      <div style="overflow-x:auto"><table class="month" id="compare"><thead><tr><th>Method</th><th>Fajr</th><th>Isha</th></tr></thead><tbody></tbody></table></div>
+      <p class="muted">Only Fajr and Isha depend on the method; the other times are the same for all.</p>
     </section>
     <section class="card">
       <h2>Qibla</h2>
@@ -49,7 +65,7 @@
     <section class="card">
       <h2 id="monthTitle">This month</h2>
       <div style="overflow-x:auto"><table class="month" id="month"><thead><tr><th>Day</th><th>Fajr</th><th>Sunrise</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody></tbody></table></div>
-      <div class="actions"><button type="button" id="print">Print month</button></div>
+      <div class="actions"><button type="button" id="print">Print month</button><button type="button" id="dlCsv">Download CSV</button><button type="button" id="dlIcs">Add month to calendar (.ics)</button></div>
       <p class="muted">Calculated times can differ by a few minutes from your local mosque or ministry timetable. Follow your local authority.</p>
     </section>
   </main>

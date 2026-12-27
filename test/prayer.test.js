@@ -72,3 +72,18 @@ test('format', () => {
   assert.equal(P.format(13.5, true), '1:30 PM');
   assert.equal(P.format(NaN), '--:--');
 });
+
+test('adjustments, night times, next prayer', () => {
+  const t = { fajr: 5, sunrise: 6.25, dhuhr: 12, asr: 15.5, maghrib: 18, isha: 19.5 };
+  const a = P.adjust(t, { fajr: 3, isha: -6 }); assert.equal(Math.round(a.fajr * 60), 303); assert.equal(Math.round(a.isha * 60), 1164); assert.equal(a.dhuhr, 12);
+  const n = P.night(t, { fajr: 5 }); assert.equal(n.midnight, 23.5); assert.ok(Math.abs(n.lastThird - (18 + 22 / 3)) < 1e-9); assert.ok(Math.abs(n.imsak - (5 - 1 / 6)) < 1e-9);
+  assert.deepEqual(P.next(t, 13), { key: 'asr', inMinutes: 150 }); assert.equal(P.next(t, 21), null); assert.equal(P.next(t, 5.5).key, 'dhuhr', 'sunrise is not a prayer');
+});
+
+test('hijri, csv and calendar file', () => {
+  assert.match(P.hijri(2026, 12, 27), /Rajab 18, 1448/);
+  const rows = [{ day: 1, times: { fajr: 5.25, sunrise: 6.5, dhuhr: 12.2, asr: 15.4, maghrib: 17.8, isha: 19.3 } }];
+  assert.equal(P.csv(rows, false).split('\r\n')[1], '1,05:15,06:30,12:12,15:24,17:48,19:18');
+  const ics = P.ics(rows, 2027, 1, 4, 'Muscat, Oman');
+  assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 5); assert.match(ics, /DTSTART:20270101T011500Z/); assert.match(ics, /SUMMARY:Fajr · Muscat  Oman/);
+});
