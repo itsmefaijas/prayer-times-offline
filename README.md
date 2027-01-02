@@ -38,4 +38,4 @@ node --test
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
